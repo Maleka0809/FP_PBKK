@@ -26,7 +26,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             return redirect()
-                ->intended(route('dashboard'))
+                ->route('dashboard')
                 ->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '!');
         }
 

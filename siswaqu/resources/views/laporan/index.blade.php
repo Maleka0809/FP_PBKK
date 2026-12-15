@@ -13,7 +13,7 @@
                 <div class="card-body d-flex flex-column justify-content-between p-4">
                     <div>
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge bg-primary">FR-030</span>
+                            <span class="badge bg-primary">Kesiswaan</span>
                             <h2 class="h6 fw-bold mb-0">Daftar Siswa per Kelas</h2>
                         </div>
                         <p class="text-muted small">Cetak laporan daftar biodata siswa yang dikelompokkan berdasarkan kelas dan tahun ajaran.</p>
@@ -43,7 +43,7 @@
                 <div class="card-body d-flex flex-column justify-content-between p-4">
                     <div>
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge bg-success">FR-031</span>
+                            <span class="badge bg-success">Tenaga Pendidik</span>
                             <h2 class="h6 fw-bold mb-0">Daftar Guru & Mata Pelajaran yang Diampu</h2>
                         </div>
                         <p class="text-muted small">Cetak laporan seluruh data guru beserta rincian kode dan nama mata pelajaran yang diampu masing-masing guru.</p>
@@ -66,7 +66,7 @@
                 <div class="card-body d-flex flex-column justify-content-between p-4">
                     <div>
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge bg-info text-dark">FR-032</span>
+                            <span class="badge bg-warning text-dark">Rekap Mapel</span>
                             <h2 class="h6 fw-bold mb-0">Rekap Nilai per Mata Pelajaran</h2>
                         </div>
                         <p class="text-muted small">
@@ -102,7 +102,7 @@
                 <div class="card-body d-flex flex-column justify-content-between p-4">
                     <div>
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge bg-warning text-dark">FR-033</span>
+                            <span class="badge bg-warning text-dark">Transkrip Siswa</span>
                             <h2 class="h6 fw-bold mb-0">Rekap Nilai per Siswa</h2>
                         </div>
                         <p class="text-muted small">Cetak laporan transkrip/rekap nilai seluruh mata pelajaran untuk satu siswa tertentu.</p>

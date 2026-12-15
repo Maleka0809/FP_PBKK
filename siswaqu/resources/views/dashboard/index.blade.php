@@ -5,79 +5,110 @@
 @section('page_subtitle', 'Ringkasan data akademik sekolah sesuai hak akses Anda')
 
 @section('content')
-<!-- Kartu Ringkasan Utama (FR-028) -->
+<!-- Ringkasan Statistik Sekolah -->
 <div class="row g-3 mb-4">
     <div class="col-6 col-xl-3">
-        <div class="card h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-medium">Total Siswa</div>
-                    <div class="h3 fw-bold mb-0 mt-1">{{ $stats['siswa'] }}</div>
+        <div class="card kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Total Siswa</span>
+                    <i class="bi bi-people kpi-icon"></i>
                 </div>
-                <div class="stat-icon bg-primary-subtle text-primary">
-                    <i class="bi bi-people-fill"></i>
-                </div>
+                <div class="kpi-value">{{ $stats['siswa'] }}</div>
             </div>
         </div>
     </div>
 
     <div class="col-6 col-xl-3">
-        <div class="card h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-medium">Total Guru</div>
-                    <div class="h3 fw-bold mb-0 mt-1">{{ $stats['guru'] }}</div>
+        <div class="card kpi-card kpi-gold h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Total Guru</span>
+                    <i class="bi bi-person-workspace kpi-icon"></i>
                 </div>
-                <div class="stat-icon bg-success-subtle text-success">
-                    <i class="bi bi-person-workspace"></i>
-                </div>
+                <div class="kpi-value">{{ $stats['guru'] }}</div>
             </div>
         </div>
     </div>
 
     <div class="col-6 col-xl-3">
-        <div class="card h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-medium">Total Kelas</div>
-                    <div class="h3 fw-bold mb-0 mt-1">{{ $stats['kelas'] }}</div>
+        <div class="card kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Total Kelas</span>
+                    <i class="bi bi-building kpi-icon"></i>
                 </div>
-                <div class="stat-icon bg-warning-subtle text-warning-emphasis">
-                    <i class="bi bi-building"></i>
-                </div>
+                <div class="kpi-value">{{ $stats['kelas'] }}</div>
             </div>
         </div>
     </div>
 
     <div class="col-6 col-xl-3">
-        <div class="card h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-medium">Mata Pelajaran</div>
-                    <div class="h3 fw-bold mb-0 mt-1">{{ $stats['mapel'] }}</div>
+        <div class="card kpi-card kpi-gold h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Mata Pelajaran</span>
+                    <i class="bi bi-journal-bookmark kpi-icon"></i>
                 </div>
-                <div class="stat-icon bg-info-subtle text-info-emphasis">
-                    <i class="bi bi-journal-bookmark-fill"></i>
-                </div>
+                <div class="kpi-value">{{ $stats['mapel'] }}</div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Ringkasan Sesuai Role (FR-029) -->
+<!-- Ringkasan Sesuai Role -->
 @if(auth()->user()->isAdmin())
-    <div class="card mb-4">
-        <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="card mb-4" style="background-color: var(--sq-surface); border-color: var(--sq-border-strong);">
+        <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
-                <div class="fw-bold">Aksi Cepat Administrator</div>
-                <div class="small text-muted">Total {{ $stats['users'] }} akun pengguna terdaftar dan {{ $stats['nilai'] }} data nilai tersimpan.</div>
+                <div class="fw-bold" style="color: var(--sq-ink);">Pintasan Administrator</div>
+                <div class="small text-muted">Total {{ $stats['users'] }} akun pengguna terdaftar dan {{ $stats['nilai'] }} catatan nilai tersimpan.</div>
             </div>
             <div class="d-flex flex-wrap gap-2">
                 <a href="{{ route('siswa.create') }}" class="btn btn-sm btn-primary"><i class="bi bi-person-plus me-1"></i>Tambah Siswa</a>
                 <a href="{{ route('guru.create') }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Guru</a>
                 <a href="{{ route('mapel.create') }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Mapel</a>
-                <a href="{{ route('nilai.create') }}" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil-square me-1"></i>Input Nilai</a>
-                <a href="{{ route('laporan.index') }}" class="btn btn-sm btn-danger"><i class="bi bi-file-earmark-pdf me-1"></i>Laporan PDF</a>
+                <a href="{{ route('nilai.create') }}" class="btn btn-sm btn-gold"><i class="bi bi-pencil-square me-1"></i>Input Nilai</a>
+                <a href="{{ route('laporan.index') }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>Laporan PDF</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grafik Analitik Admin -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card h-100">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0 fw-bold">Grafik Jumlah Siswa per Kelas</h2>
+                    <span class="small text-muted">Total {{ $stats['siswa'] }} siswa</span>
+                </div>
+                <div class="card-body">
+                    @if($ringkasanKelas->isEmpty())
+                        <div class="text-center py-5 text-muted small">Belum ada data kelas untuk ditampilkan.</div>
+                    @else
+                        <div style="height: 250px;">
+                            <canvas id="adminKelasChart"></canvas>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0 fw-bold">Sebaran Predikat Nilai</h2>
+                    <span class="small text-muted">{{ array_sum($chartPredikat['data']) }} nilai</span>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    @if(array_sum($chartPredikat['data']) === 0)
+                        <div class="text-center py-5 text-muted small">Belum ada data nilai untuk ditampilkan.</div>
+                    @else
+                        <div style="height: 250px; width: 100%;">
+                            <canvas id="adminPredikatChart"></canvas>
+                        </div>
+                    @endif
+                </div>
             </div>
         </div>
     </div>
@@ -160,6 +191,45 @@
     </div>
 
 @elseif(auth()->user()->isGuru())
+    <!-- Grafik Analitik Guru -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card h-100">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0 fw-bold">Rata-rata Nilai per Mapel Diampu</h2>
+                    <span class="small text-muted">{{ $mapelDiampu->count() }} mapel</span>
+                </div>
+                <div class="card-body">
+                    @if($mapelDiampu->isEmpty() || $totalNilaiGuru === 0)
+                        <div class="text-center py-5 text-muted small">Belum ada data nilai pada mata pelajaran yang Anda ampu.</div>
+                    @else
+                        <div style="height: 250px;">
+                            <canvas id="guruMapelChart"></canvas>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0 fw-bold">Sebaran Predikat Nilai Mapel Saya</h2>
+                    <span class="small text-muted">{{ $totalNilaiGuru }} nilai</span>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    @if($totalNilaiGuru === 0)
+                        <div class="text-center py-5 text-muted small">Belum ada nilai yang diinput.</div>
+                    @else
+                        <div style="height: 250px; width: 100%;">
+                            <canvas id="guruPredikatChart"></canvas>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="row g-4">
         <div class="col-lg-6">
             <div class="card h-100">
@@ -304,3 +374,100 @@
     @endif
 @endif
 @endsection
+
+@if(auth()->user()->isAdmin() || auth()->user()->isGuru())
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Chart === 'undefined') return;
+
+    Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
+    Chart.defaults.color = '#1A241E';
+
+    const predikatColors = ['#2F5F43', '#528265', '#F2D34F', '#C9972C', '#9B2C2C'];
+
+    function renderBarChart(canvasId, labels, data, yLabel, maxVal) {
+        const el = document.getElementById(canvasId);
+        if (!el) return;
+
+        new Chart(el, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: yLabel,
+                    data: data,
+                    backgroundColor: '#2F5F43',
+                    hoverBackgroundColor: '#244A34',
+                    borderRadius: 6,
+                    maxBarThickness: 46
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#536057', font: { weight: 600 } }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: maxVal || undefined,
+                        grid: { color: '#ECEEE4' },
+                        ticks: { color: '#536057', precision: maxVal ? 0 : 0 }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderPredikatChart(canvasId, predikat) {
+        const el = document.getElementById(canvasId);
+        if (!el) return;
+
+        new Chart(el, {
+            type: 'doughnut',
+            data: {
+                labels: predikat.labels,
+                datasets: [{
+                    data: predikat.data,
+                    backgroundColor: predikatColors,
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 12,
+                            color: '#1A241E',
+                            font: { size: 12, weight: 500 }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    @if(auth()->user()->isAdmin())
+        renderBarChart('adminKelasChart', @json($chartKelas['labels']), @json($chartKelas['data']), 'Jumlah Siswa');
+        renderPredikatChart('adminPredikatChart', @json($chartPredikat));
+    @elseif(auth()->user()->isGuru())
+        renderBarChart('guruMapelChart', @json($chartMapel['labels']), @json($chartMapel['data']), 'Rata-rata Nilai', 100);
+        renderPredikatChart('guruPredikatChart', @json($chartPredikat));
+    @endif
+});
+</script>
+@endpush
+@endif

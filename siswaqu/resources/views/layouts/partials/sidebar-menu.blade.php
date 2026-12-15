@@ -1,31 +1,31 @@
 @php
     $user = auth()->user();
-    $roleBadge = match($user->role) {
-        'admin' => 'bg-primary',
-        'guru' => 'bg-success',
-        default => 'bg-info text-dark',
+    $roleBadgeStyle = match($user->role) {
+        'admin' => 'background-color: #F2D34F; color: #18281E;',
+        'guru' => 'background-color: #FBFBF6; color: #193324;',
+        default => 'background-color: rgba(251, 251, 246, 0.16); color: #FBFBF6; border: 1px solid rgba(251, 251, 246, 0.35);',
     };
 @endphp
 
 <div class="d-flex flex-column h-100">
-    <div class="px-3 py-3 border-bottom border-secondary border-opacity-25 d-flex align-items-center gap-2">
-        <div class="rounded-3 bg-primary d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 40px; height: 40px;">
+    <div class="px-3 py-3 d-flex align-items-center gap-2" style="border-bottom: 1px solid rgba(251, 251, 246, 0.14);">
+        <div class="rounded-2 d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; background-color: #F2D34F; color: #18281E;">
             <i class="bi bi-mortarboard-fill fs-5"></i>
         </div>
         <div>
-            <div class="fw-bold text-white lh-1 fs-5">SISWAQU</div>
-            <small class="text-white-50" style="font-size: 0.75rem;">Sistem Informasi Akademik</small>
+            <div class="font-editorial fw-bold lh-1 fs-4" style="color: #FBFBF6; letter-spacing: 0.01em;">SISWAQU</div>
+            <small style="font-size: 0.72rem; color: rgba(251, 251, 246, 0.72);">Portal Akademik Sekolah</small>
         </div>
     </div>
 
-    <div class="px-3 py-3 border-bottom border-secondary border-opacity-25">
-        <div class="small text-white-50">Login sebagai</div>
-        <div class="fw-semibold text-white text-truncate">{{ $user->name }}</div>
-        <span class="badge {{ $roleBadge }} text-uppercase mt-1" style="font-size: 0.7rem;">{{ $user->role }}</span>
+    <div class="px-3 py-3" style="border-bottom: 1px solid rgba(251, 251, 246, 0.14); background-color: rgba(24, 49, 35, 0.35);">
+        <div class="small" style="color: rgba(251, 251, 246, 0.68); font-size: 0.72rem;">Masuk sebagai</div>
+        <div class="fw-semibold text-truncate mt-1" style="color: #FBFBF6;">{{ $user->name }}</div>
+        <span class="badge text-uppercase mt-2" style="font-size: 0.68rem; letter-spacing: 0.05em; {{ $roleBadgeStyle }}">{{ $user->role }}</span>
     </div>
 
     <div class="px-2 py-3 flex-grow-1 overflow-y-auto">
-        <div class="px-2 mb-1 text-uppercase text-white-50 fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.05em;">Menu Utama</div>
+        <div class="px-2 mb-1 text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(251, 251, 246, 0.58);">Menu Utama</div>
         <ul class="nav nav-pills flex-column gap-1 mb-3">
             <li class="nav-item">
                 <a href="{{ route('dashboard') }}" class="nav-link sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -35,7 +35,7 @@
         </ul>
 
         @if($user->isAdmin())
-            <div class="px-2 mb-1 text-uppercase text-white-50 fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.05em;">Data Master</div>
+            <div class="px-2 mb-1 text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(251, 251, 246, 0.58);">Data Master</div>
             <ul class="nav nav-pills flex-column gap-1 mb-3">
                 <li class="nav-item">
                     <a href="{{ route('kelas.index') }}" class="nav-link sidebar-link {{ request()->routeIs('kelas.*') ? 'active' : '' }}">
@@ -59,7 +59,7 @@
                 </li>
             </ul>
 
-            <div class="px-2 mb-1 text-uppercase text-white-50 fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.05em;">Akademik & Sistem</div>
+            <div class="px-2 mb-1 text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(251, 251, 246, 0.58);">Akademik &amp; Sistem</div>
             <ul class="nav nav-pills flex-column gap-1">
                 <li class="nav-item">
                     <a href="{{ route('nilai.index') }}" class="nav-link sidebar-link {{ request()->routeIs('nilai.*') ? 'active' : '' }}">
@@ -78,7 +78,7 @@
                 </li>
             </ul>
         @elseif($user->isGuru())
-            <div class="px-2 mb-1 text-uppercase text-white-50 fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.05em;">Portal Guru</div>
+            <div class="px-2 mb-1 text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(251, 251, 246, 0.58);">Portal Guru</div>
             <ul class="nav nav-pills flex-column gap-1">
                 <li class="nav-item">
                     <a href="{{ route('guru.index') }}" class="nav-link sidebar-link {{ request()->routeIs('guru.*') ? 'active' : '' }}">
@@ -112,7 +112,7 @@
                 </li>
             </ul>
         @else
-            <div class="px-2 mb-1 text-uppercase text-white-50 fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.05em;">Portal Siswa</div>
+            <div class="px-2 mb-1 text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(251, 251, 246, 0.58);">Portal Siswa</div>
             <ul class="nav nav-pills flex-column gap-1">
                 <li class="nav-item">
                     <a href="{{ route('siswa.index') }}" class="nav-link sidebar-link {{ request()->routeIs('siswa.*') ? 'active' : '' }}">
@@ -133,11 +133,11 @@
         @endif
     </div>
 
-    <div class="p-3 border-top border-secondary border-opacity-25">
+    <div class="p-3" style="border-top: 1px solid rgba(251, 251, 246, 0.14);">
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
-                <i class="bi bi-box-arrow-right"></i> Logout
+            <button type="submit" class="btn btn-sm w-100 d-flex align-items-center justify-content-center gap-2" style="background-color: rgba(251, 251, 246, 0.1); color: #FBFBF6; border: 1px solid rgba(251, 251, 246, 0.28);">
+                <i class="bi bi-box-arrow-right"></i> Keluar
             </button>
         </form>
     </div>
